@@ -1,4 +1,5 @@
 import os
+import json
 import random
 import sqlite3
 import asyncio
@@ -16,7 +17,12 @@ from telegram.ext import (
 )
 
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
-STRIPE_PAYMENT_LINK = "https://buy.stripe.com/YOUR_PAYMENT_LINK"
+STRIPE_PAYMENT_LINK = os.environ.get("STRIPE_PAYMENT_LINK", "")
+
+
+def premium_enabled():
+    link = STRIPE_PAYMENT_LINK.strip()
+    return link.startswith("http") and "YOUR_PAYMENT_LINK" not in link
 TIMEZONE = os.environ.get("TZ", "Asia/Tashkent")
 
 CHANNEL_USERNAME = os.environ.get("CHANNEL_USERNAME", "@nemischiskiy")
@@ -39,6 +45,30 @@ GRAMMAR = {
     "B2": [("Die Politik hat einen großen Einfluss ___ die Wirtschaft.", ["auf","an","über","in"], 0),("Es ist wichtig, dass man Verantwortung ___.", ["übernimmt","übernehmen","übernahm","übernommen"], 0),("___ der hohen Nachfrage wurden die Preise erhöht.", ["Aufgrund","Wegen","Trotz","Trotzdem"], 0),("Er äußerte Zweifel ___ der Wirksamkeit der Maßnahme.", ["an","über","an der","über die"], 0),("Die Studie, ___ Ergebnisse veröffentlicht wurden, ist umstritten.", ["deren","dessen","denen","die"], 0),("Je mehr man lernt, ___ besser versteht man.", ["desto","umso","je","so"], 0),("Es wird davon ausgegangen, ___ die Preise steigen.", ["dass","ob","weil","damit"], 0),("Trotz ___ Regens gingen wir spazieren.", ["des","dem","der","den"], 0)],
     "C1": [("Die Studie legt nahe, dass der Zusammenhang ___ ist.", ["kausal","kausalen","kausale","kausaler"], 0),("Die Maßnahme wurde ___ der aktuellen Lage eingeführt.", ["angesichts","trotz","wegen","aufgrund"], 0),("Er sprach mit bemerkenswerter ___.", ["Präzision","Präzision","Präzision","Präzision"], 0),("Die Debatte zeigte eine bemerkenswerte ___.", ["Ambivalenz","Ambivalenz","Ambivalenz","Ambivalenz"], 0),("___ man die Ergebnisse vergleicht, fallen Unterschiede auf.", ["Wenn","Als","Ob","Dass"], 0),("Die These lässt sich ___ empirische Daten stützen.", ["durch","von","mit","über"], 0),("Es handelt sich ___ ein komplexes Problem.", ["um","für","auf","an"], 0),("Die Ergebnisse sind ___ zu interpretieren.", ["vorsichtig","vorsichtige","vorsichtigen","vorsichtiger"], 0)],
     "C2": [("Seine Argumentation war äußerst ___.", ["differenziert","differenziert","differenziert","differenziert"], 0),("Die Debatte zeigte eine bemerkenswerte ___.", ["Ambivalenz","Ambivalenz","Ambivalenz","Ambivalenz"], 0),("Er sprach mit bemerkenswerter ___.", ["Präzision","Präzision","Präzision","Präzision"], 0),("Der Text zeichnet sich durch hohe ___ aus.", ["Kohärenz","Kohärenz","Kohärenz","Kohärenz"], 0),("___ der widersprüchlichen Befunde bleibt die Frage offen.", ["Angesichts","Trotz","Wegen","Aufgrund"], 0),("Die Prämisse ___ sich kaum empirisch belegen.", ["lässt","lassen","lässt","lässt"], 0),("Seine Ausführungen sind ___ Nuancen reich.", ["an","von","mit","über"], 0),("Es bedarf einer ___ Analyse der Daten.", ["sorgfältigen","sorgfältige","sorgfältiger","sorgfältigem"], 0)],}
+
+def load_extra_vocab():
+    path = os.environ.get("VOCAB_PATH", "vocab.json")
+    if not os.path.exists(path):
+        return
+    try:
+        with open(path, encoding="utf-8") as f:
+            extra = json.load(f)
+    except Exception as e:
+        print("Vocab load error:", e)
+        return
+    added = 0
+    for lvl, items in extra.items():
+        if lvl not in VOCABULARY:
+            continue
+        existing = {w for w, _ in VOCABULARY[lvl]}
+        for item in items:
+            de, uz = item.get("de"), item.get("uz")
+            if de and uz and de not in existing:
+                VOCABULARY[lvl].append((de, uz))
+                existing.add(de)
+                added += 1
+    print(f"Vocabulary loaded: +{added} words, total {sum(len(v) for v in VOCABULARY.values())}")
+
 
 DAILY_LESSON = {
     "A1": "O'zingizni tanishtirish, oila, ovqat, ish va kundalik hayot haqida gapirish.",
@@ -115,16 +145,18 @@ def touch(user):
 
 
 def main_menu():
-    return InlineKeyboardMarkup([
+    rows = [
         [InlineKeyboardButton("\U0001F4DA Kunlik dars", callback_data="lesson")],
         [InlineKeyboardButton("\U0001F524 Yangi so'zlar", callback_data="vocab")],
         [InlineKeyboardButton("\U0001F9E0 Grammatika testi", callback_data="grammar")],
         [InlineKeyboardButton("\U0001F501 So'zlarni takrorlash", callback_data="review")],
         [InlineKeyboardButton("\U0001F4CA Mening natijam", callback_data="progress")],
         [InlineKeyboardButton("\U0001F514 Eslatma", callback_data="reminder")],
-        [InlineKeyboardButton("\u2B50 Premium", callback_data="premium")],
-        [InlineKeyboardButton("\U0001F30D Darajani o'zgartirish", callback_data="change_level")],
-    ])
+    ]
+    if premium_enabled():
+        rows.append([InlineKeyboardButton("\u2B50 Premium", callback_data="premium")])
+    rows.append([InlineKeyboardButton("\U0001F30D Darajani o'zgartirish", callback_data="change_level")])
+    return InlineKeyboardMarkup(rows)
 
 
 def level_menu():
@@ -320,6 +352,9 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await query.edit_message_text(text, reply_markup=main_menu())
 
     elif data == "premium":
+        if not premium_enabled():
+            await query.edit_message_text("Premium tez orada ishga tushadi.", reply_markup=main_menu())
+            return
         keyboard = [
             [InlineKeyboardButton("\U0001F4B3 Premium olish", url=STRIPE_PAYMENT_LINK)],
             [InlineKeyboardButton("\u2B05\uFE0F Orqaga", callback_data="back")],
@@ -384,6 +419,7 @@ def main():
     if not BOT_TOKEN:
         raise RuntimeError("BOT_TOKEN environment variable is not set")
     init_db()
+    load_extra_vocab()
     threading.Thread(target=run_server, daemon=True).start()
     application = Application.builder().token(BOT_TOKEN).post_init(post_init).build()
     application.add_handler(CommandHandler("start", start))
@@ -395,4 +431,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-       
