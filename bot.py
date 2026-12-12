@@ -333,7 +333,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await query.edit_message_text("\U0001F1E9\U0001F1EA DeutschMaster boti\n\nNima qilmoqchisiz?", reply_markup=main_menu())
 
 
-async def daily_reminder(context: ContextTypes.DEFAULT_TYPE):
+async def send_reminders(bot):
     now = datetime.now(ZoneInfo(TIMEZONE))
     today = now.date().isoformat()
     with db() as conn:
@@ -343,12 +343,25 @@ async def daily_reminder(context: ContextTypes.DEFAULT_TYPE):
         ).fetchall()
     for row in rows:
         try:
-            await context.bot.send_message(
+            await bot.send_message(
                 row["user_id"],
                 "\U0001F514 Bugungi nemis tili darsingizni unutmadingizmi?\n\n\U0001F4DA /start bosib davom eting!",
             )
         except Exception:
             pass
+
+
+async def reminder_loop(app):
+    while True:
+        try:
+            await send_reminders(app.bot)
+        except Exception as e:
+            print("Reminder error:", e)
+        await asyncio.sleep(3600)
+
+
+async def post_init(app):
+    app.create_task(reminder_loop(app))
 
 
 class Health(BaseHTTPRequestHandler):
@@ -372,14 +385,14 @@ def main():
         raise RuntimeError("BOT_TOKEN environment variable is not set")
     init_db()
     threading.Thread(target=run_server, daemon=True).start()
-    application = Application.builder().token(BOT_TOKEN).build()
+    application = Application.builder().token(BOT_TOKEN).post_init(post_init).build()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("help", help_command))
     application.add_handler(CallbackQueryHandler(button_handler))
-    application.job_queue.run_repeating(daily_reminder, interval=3600, first=60)
     print("Bot started...")
     application.run_polling(allowed_updates=Update.ALL_TYPES)
 
 
 if __name__ == "__main__":
     main()
+       
