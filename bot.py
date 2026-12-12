@@ -49,6 +49,7 @@ GRAMMAR = {
 def load_extra_vocab():
     path = os.environ.get("VOCAB_PATH", "vocab.json")
     if not os.path.exists(path):
+        print("Vocab file not found:", path)
         return
     try:
         with open(path, encoding="utf-8") as f:
@@ -426,7 +427,7 @@ def main():
     application.add_handler(CommandHandler("help", help_command))
     application.add_handler(CallbackQueryHandler(button_handler))
     print("Bot started...")
-    application.run_polling(allowed_updates=Update.ALL_TYPES)
+    application.run_polling(allowed_updates=Update.ALL_TYPES, drop_pending_updates=True)
 
 
 if __name__ == "__main__":
