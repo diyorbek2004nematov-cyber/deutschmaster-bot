@@ -1,4 +1,5 @@
 import os
+import asyncio
 import random
 import threading
 from datetime import date
@@ -18,12 +19,12 @@ STRIPE_PAYMENT_LINK = "https://buy.stripe.com/YOUR_PAYMENT_LINK"
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
 
 VOCABULARY = {
-    "A1": [("Haus","house / uy"),("Wasser","water / suv"),("Essen","food / ovqat"),("Arbeit","work / ish"),("Freund","friend / do'st"),("Schule","school / maktab"),("Familie","family / oila"),("Auto","car / mashina"),("Buch","book / kitob"),("Stadt","city / shahar")],
-    "A2": [("Termin","appointment / uchrashuv"),("Rechnung","bill / hisob"),("Umwelt","environment / atrof-muhit"),("Gesundheit","health / salomatlik"),("Reise","trip / sayohat"),("Erfahrung","experience / tajriba"),("Verkehr","traffic / transport"),("Wohnung","apartment / kvartira"),("Einkauf","shopping / xarid"),("Terminplan","schedule / jadval")],
-    "B1": [("Verantwortung","responsibility / mas'uliyat"),("Entscheidung","decision / qaror"),("Herausforderung","challenge / qiyinchilik"),("Verbesserung","improvement / yaxshilanish"),("Zusammenarbeit","cooperation / hamkorlik"),("Meinung","opinion / fikr"),("Vorteil","advantage / afzallik"),("Nachteil","disadvantage / kamchilik"),("Lösung","solution / yechim"),("Ziel","goal / maqsad")],
-    "B2": [("Nachhaltigkeit","sustainability / barqarorlik"),("Zusammenhang","connection / bog'liqlik"),("Auswirkung","impact / ta'sir"),("Voraussetzung","prerequisite / shart"),("Lösungsansatz","approach to a solution"),("Entwicklung","development / rivojlanish"),("Verantwortlichkeit","accountability"),("Ressource","resource / resurs"),("Perspektive","perspective / nuqtai nazar"),("Analyse","analysis / tahlil")],
-    "C1": [("Ambivalenz","ambivalence"),("Differenzierung","differentiation"),("Reflexion","reflection"),("Konsequenz","consequence"),("Relevanz","relevance"),("Komplexität","complexity"),("Diskrepanz","discrepancy"),("Implikation","implication"),("Präzisierung","clarification"),("Argumentation","argumentation")],
-    "C2": [("Dissonanz","dissonance"),("Präzision","precision"),("Nuance","nuance"),("Subtilität","subtlety"),("Eloquenz","eloquence"),("Kongruenz","congruence"),("Divergenz","divergence"),("Kohärenz","coherence"),("Ambiguität","ambiguity"),("Reflexivität","reflexivity")],
+    "A1": [("Haus","uy"),("Wasser","suv"),("Essen","ovqat"),("Arbeit","ish"),("Freund","do'st"),("Schule","maktab"),("Familie","oila"),("Auto","mashina"),("Buch","kitob"),("Stadt","shahar")],
+    "A2": [("Termin","uchrashuv"),("Rechnung","hisob"),("Umwelt","atrof-muhit"),("Gesundheit","salomatlik"),("Reise","sayohat"),("Erfahrung","tajriba"),("Verkehr","transport"),("Wohnung","kvartira"),("Einkauf","xarid"),("Terminplan","jadval")],
+    "B1": [("Verantwortung","mas'uliyat"),("Entscheidung","qaror"),("Herausforderung","qiyinchilik"),("Verbesserung","yaxshilanish"),("Zusammenarbeit","hamkorlik"),("Meinung","fikr"),("Vorteil","afzallik"),("Nachteil","kamchilik"),("Lösung","yechim"),("Ziel","maqsad")],
+    "B2": [("Nachhaltigkeit","barqarorlik"),("Zusammenhang","bog'liqlik"),("Auswirkung","ta'sir"),("Voraussetzung","shart"),("Lösungsansatz","yechim yo'li"),("Entwicklung","rivojlanish"),("Verantwortlichkeit","javobgarlik"),("Ressource","resurs"),("Perspektive","nuqtai nazar"),("Analyse","tahlil")],
+    "C1": [("Ambivalenz","ikkiyuzlamalik"),("Differenzierung","farqlash"),("Reflexion","mulohaza"),("Konsequenz","oqibat"),("Relevanz","dolzarblik"),("Komplexität","murakkablik"),("Diskrepanz","nomuvofiqlik"),("Implikation","nazarda tutilgan oqibat"),("Präzisierung","aniqlashtirish"),("Argumentation","dalillash")],
+    "C2": [("Dissonanz","nomuvofiqlik"),("Präzision","aniqlik"),("Nuance","nozik farq"),("Subtilität","noziklik"),("Eloquenz","ravon nutq"),("Kongruenz","moslik"),("Divergenz","farqlanish"),("Kohärenz","mantiqiy bog'liqlik"),("Ambiguität","ikki ma'nolilik"),("Reflexivität","o'z-o'zini tahlil qilish")],
 }
 
 GRAMMAR = {
@@ -36,12 +37,12 @@ GRAMMAR = {
 }
 
 DAILY_LESSON = {
-    "A1": "Introduce yourself, talk about family, food, work and daily routine.",
-    "A2": "Talk about travel, health, shopping, appointments and everyday problems.",
-    "B1": "Express opinions, describe experiences, talk about plans and simple arguments.",
-    "B2": "Discuss society, work, education, environment and abstract topics.",
-    "C1": "Understand complex texts, write structured arguments and speak fluently.",
-    "C2": "Understand nuanced texts, express ideas precisely and discuss complex topics.",
+    "A1": "O'zingizni tanishtirish, oila, ovqat, ish va kundalik hayot haqida gapirish.",
+    "A2": "Sayohat, salomatlik, xarid, uchrashuvlar va kundalik muammolar haqida gapirish.",
+    "B1": "Fikr bildirish, tajriba haqida so'zlash, rejalar va oddiy dalillar.",
+    "B2": "Jamiyat, ish, ta'lim, atrof-muhit va mavhum mavzularni muhokama qilish.",
+    "C1": "Murakkab matnlarni tushunish, tuzilgan dalillar yozish va ravon gapirish.",
+    "C2": "Nozik ma'noli matnlarni tushunish, fikrni aniq ifodalash va murakkab mavzularni muhokama qilish.",
 }
 
 users = {}
@@ -55,12 +56,12 @@ def get_user(user_id):
 
 def main_menu():
     return InlineKeyboardMarkup([
-        [InlineKeyboardButton("📚 Daily Lesson", callback_data="lesson")],
-        [InlineKeyboardButton("🔤 Vocabulary", callback_data="vocab")],
-        [InlineKeyboardButton("🧠 Grammar Quiz", callback_data="grammar")],
-        [InlineKeyboardButton("📊 My Progress", callback_data="progress")],
+        [InlineKeyboardButton("📚 Kunlik dars", callback_data="lesson")],
+        [InlineKeyboardButton("🔤 Yangi so'zlar", callback_data="vocab")],
+        [InlineKeyboardButton("🧠 Grammatika testi", callback_data="grammar")],
+        [InlineKeyboardButton("📊 Mening natijam", callback_data="progress")],
         [InlineKeyboardButton("⭐ Premium", callback_data="premium")],
-        [InlineKeyboardButton("🌍 Change Level", callback_data="change_level")],
+        [InlineKeyboardButton("🌍 Darajani o'zgartirish", callback_data="change_level")],
     ])
 
 
@@ -80,14 +81,14 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     user["streak"] = 1
     user["last_active"] = date.today().isoformat()
     await update.message.reply_text(
-        "🇩🇪 Welcome to DeutschMaster Bot!\n\nLearn German from A1 to C2 with daily lessons.\n\nChoose your level:",
+        "🇩🇪 DeutschMaster botiga xush kelibsiz!\n\nNemis tilini A1 dan C2 gacha kunlik darslar bilan o'rganing.\n\nDarajangizni tanlang:",
         reply_markup=level_menu(),
     )
 
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "🇩🇪 DeutschMaster Bot\n\nCommands:\n/start — Start the bot\n/help — Show help\n\nUse the buttons to choose your level and practice German."
+        "🇩🇪 DeutschMaster boti\n\nBuyruqlar:\n/start — Botni ishga tushirish\n/help — Yordam\n\nDarajangizni tanlab, tugmalar orqali nemis tilini mashq qiling."
     )
 
 
@@ -101,19 +102,19 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         level = data.split(":")[1]
         user["level"] = level
         await query.edit_message_text(
-            f"✅ Level selected: {level}\n\n🎯 Focus: {DAILY_LESSON[level]}\n\nWhat would you like to do?",
+            f"✅ Tanlangan daraja: {level}\n\n🎯 Bugungi yo'nalish: {DAILY_LESSON[level]}\n\nNima qilmoqchisiz?",
             reply_markup=main_menu(),
         )
 
     elif data == "change_level":
-        await query.edit_message_text("🌍 Choose your German level:", reply_markup=level_menu())
+        await query.edit_message_text("🌍 Nemis tili darajangizni tanlang:", reply_markup=level_menu())
 
     elif data == "lesson":
         level = user["level"]
         word, meaning = random.choice(VOCABULARY[level])
         user["xp"] += 10
         await query.edit_message_text(
-            f"📚 Daily Lesson — {level}\n\n🎯 Today’s focus:\n{DAILY_LESSON[level]}\n\n🔤 New word:\n{word} — {meaning}\n\nGreat job! +10 XP",
+            f"📚 Kunlik dars — {level}\n\n🎯 Bugungi yo'nalish:\n{DAILY_LESSON[level]}\n\n🔤 Yangi so'z:\n{word} — {meaning}\n\nAjoyib! +10 XP",
             reply_markup=main_menu(),
         )
 
@@ -122,7 +123,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         word, meaning = random.choice(VOCABULARY[level])
         user["xp"] += 5
         await query.edit_message_text(
-            f"🔤 Vocabulary — {level}\n\n{word} = {meaning}\n\nTry to make one sentence with this word. +5 XP",
+            f"🔤 Yangi so'zlar — {level}\n\n{word} = {meaning}\n\nShu so'z bilan bitta gap tuzib ko'ring. +5 XP",
             reply_markup=main_menu(),
         )
 
@@ -130,7 +131,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         level = user["level"]
         question, options, correct = random.choice(GRAMMAR[level])
         await query.edit_message_text(
-            f"🧠 Grammar Quiz — {level}\n\n{question}\n\nChoose the correct answer:",
+            f"🧠 Grammatika testi — {level}\n\n{question}\n\nTo'g'ri javobni tanlang:",
             reply_markup=quiz_keyboard(options, correct),
         )
 
@@ -139,29 +140,29 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         chosen, correct = int(chosen), int(correct)
         if chosen == correct:
             user["xp"] += 10
-            text = f"✅ Correct! +10 XP\n\nTotal XP: {user['xp']}"
+            text = f"✅ To'g'ri! +10 XP\n\nUmumiy XP: {user['xp']}"
         else:
-            text = f"❌ Not quite. Correct answer: {chr(65+correct)}\n\nTotal XP: {user['xp']}"
+            text = f"❌ Xato. To'g'ri javob: {chr(65+correct)}\n\nUmumiy XP: {user['xp']}"
         await query.edit_message_text(text, reply_markup=main_menu())
 
     elif data == "progress":
         await query.edit_message_text(
-            f"📊 Your Progress\n\nLevel: {user['level']}\nXP: {user['xp']}\nStreak: {user['streak']} day(s)\nPremium: {'Yes' if user['premium'] else 'No'}",
+            f"📊 Sizning natijangiz\n\nDaraja: {user['level']}\nXP: {user['xp']}\nKetma-ket kun: {user['streak']}\nPremium: {'Ha' if user['premium'] else "Yo'q"}",
             reply_markup=main_menu(),
         )
 
     elif data == "premium":
         keyboard = [
-            [InlineKeyboardButton("💳 Upgrade to Premium", url=STRIPE_PAYMENT_LINK)],
-            [InlineKeyboardButton("⬅️ Back", callback_data="back")],
+            [InlineKeyboardButton("💳 Premium olish", url=STRIPE_PAYMENT_LINK)],
+            [InlineKeyboardButton("⬅️ Orqaga", callback_data="back")],
         ]
         await query.edit_message_text(
-            "⭐ DeutschMaster Premium\n\nUnlock:\n• Unlimited daily lessons\n• Full A1–C2 course\n• More vocabulary and grammar\n• AI writing correction\n• Speaking practice\n• Exam simulation\n• Personal study plan\n\nPrice: $4.99 / month",
+            "⭐ DeutschMaster Premium\n\nOchiladi:\n• Cheksiz kunlik darslar\n• To'liq A1–C2 kursi\n• Ko'proq so'z va grammatika\n• AI yozma ish tekshiruvi\n• Nutq mashqlari\n• Imtihon simulyatsiyasi\n• Shaxsiy o'quv rejasi\n\nNarxi: $4.99 / oy",
             reply_markup=InlineKeyboardMarkup(keyboard),
         )
 
     elif data == "back":
-        await query.edit_message_text("🇩🇪 DeutschMaster Bot\n\nWhat would you like to do?", reply_markup=main_menu())
+        await query.edit_message_text("🇩🇪 DeutschMaster boti\n\nNima qilmoqchisiz?", reply_markup=main_menu())
 
 
 class Health(BaseHTTPRequestHandler):
@@ -180,6 +181,7 @@ def run_server():
 
 
 def main():
+    asyncio.set_event_loop(asyncio.new_event_loop())
     if not BOT_TOKEN:
         raise RuntimeError("BOT_TOKEN environment variable is not set")
     threading.Thread(target=run_server, daemon=True).start()
