@@ -1,0 +1,1374 @@
+{
+ "A1": [
+  {
+   "de": "Haus",
+   "uz": "uy"
+  },
+  {
+   "de": "Wasser",
+   "uz": "suv"
+  },
+  {
+   "de": "Essen",
+   "uz": "ovqat"
+  },
+  {
+   "de": "Arbeit",
+   "uz": "ish"
+  },
+  {
+   "de": "Freund",
+   "uz": "do'st"
+  },
+  {
+   "de": "Schule",
+   "uz": "maktab"
+  },
+  {
+   "de": "Familie",
+   "uz": "oila"
+  },
+  {
+   "de": "Auto",
+   "uz": "mashina"
+  },
+  {
+   "de": "Buch",
+   "uz": "kitob"
+  },
+  {
+   "de": "Stadt",
+   "uz": "shahar"
+  },
+  {
+   "de": "Tisch",
+   "uz": "stol"
+  },
+  {
+   "de": "Stuhl",
+   "uz": "stul"
+  },
+  {
+   "de": "Tür",
+   "uz": "eshik"
+  },
+  {
+   "de": "Fenster",
+   "uz": "deraza"
+  },
+  {
+   "de": "Brot",
+   "uz": "non"
+  },
+  {
+   "de": "Milch",
+   "uz": "sut"
+  },
+  {
+   "de": "Kaffee",
+   "uz": "qahva"
+  },
+  {
+   "de": "Apfel",
+   "uz": "olma"
+  },
+  {
+   "de": "Kind",
+   "uz": "bola"
+  },
+  {
+   "de": "Mann",
+   "uz": "erkak"
+  },
+  {
+   "de": "Frau",
+   "uz": "ayol"
+  },
+  {
+   "de": "Tag",
+   "uz": "kun"
+  },
+  {
+   "de": "Nacht",
+   "uz": "tun"
+  },
+  {
+   "de": "Zeit",
+   "uz": "vaqt"
+  },
+  {
+   "de": "Geld",
+   "uz": "pul"
+  },
+  {
+   "de": "Straße",
+   "uz": "ko'cha"
+  },
+  {
+   "de": "Zimmer",
+   "uz": "xona"
+  },
+  {
+   "de": "Kleidung",
+   "uz": "kiyim"
+  },
+  {
+   "de": "Wetter",
+   "uz": "ob-havo"
+  },
+  {
+   "de": "Sonne",
+   "uz": "quyosh"
+  },
+  {
+   "de": "Mutter",
+   "uz": "ona"
+  },
+  {
+   "de": "Vater",
+   "uz": "ota"
+  },
+  {
+   "de": "Bruder",
+   "uz": "aka/uka"
+  },
+  {
+   "de": "Schwester",
+   "uz": "opa/singil"
+  },
+  {
+   "de": "Sohn",
+   "uz": "o'g'il"
+  },
+  {
+   "de": "Tochter",
+   "uz": "qiz"
+  },
+  {
+   "de": "Katze",
+   "uz": "mushuk"
+  },
+  {
+   "de": "Hund",
+   "uz": "it"
+  },
+  {
+   "de": "Baum",
+   "uz": "daraxt"
+  },
+  {
+   "de": "Blume",
+   "uz": "gul"
+  },
+  {
+   "de": "Regen",
+   "uz": "yomg'ir"
+  },
+  {
+   "de": "Schnee",
+   "uz": "qor"
+  },
+  {
+   "de": "Wind",
+   "uz": "shamol"
+  },
+  {
+   "de": "Himmel",
+   "uz": "osmon"
+  },
+  {
+   "de": "Meer",
+   "uz": "dengiz"
+  },
+  {
+   "de": "Berg",
+   "uz": "tog'"
+  },
+  {
+   "de": "Fluss",
+   "uz": "daryo"
+  },
+  {
+   "de": "Wald",
+   "uz": "o'rmon"
+  },
+  {
+   "de": "Garten",
+   "uz": "bog'"
+  },
+  {
+   "de": "Küche",
+   "uz": "oshxona"
+  },
+  {
+   "de": "Bett",
+   "uz": "karavot"
+  },
+  {
+   "de": "Lampe",
+   "uz": "chiroq"
+  },
+  {
+   "de": "Telefon",
+   "uz": "telefon"
+  },
+  {
+   "de": "Uhr",
+   "uz": "soat"
+  },
+  {
+   "de": "Schlüssel",
+   "uz": "kalit"
+  },
+  {
+   "de": "Tasche",
+   "uz": "sumka"
+  },
+  {
+   "de": "Fahrrad",
+   "uz": "velosiped"
+  },
+  {
+   "de": "Zug",
+   "uz": "poyezd"
+  },
+  {
+   "de": "Flugzeug",
+   "uz": "samolyot"
+  },
+  {
+   "de": "Montag",
+   "uz": "dushanba"
+  },
+  {
+   "de": "Dienstag",
+   "uz": "seshanba"
+  },
+  {
+   "de": "Mittwoch",
+   "uz": "chorshanba"
+  },
+  {
+   "de": "Donnerstag",
+   "uz": "payshanba"
+  },
+  {
+   "de": "Freitag",
+   "uz": "juma"
+  },
+  {
+   "de": "Samstag",
+   "uz": "shanba"
+  },
+  {
+   "de": "Sonntag",
+   "uz": "yakshanba"
+  },
+  {
+   "de": "rot",
+   "uz": "qizil"
+  },
+  {
+   "de": "blau",
+   "uz": "ko'k"
+  },
+  {
+   "de": "grün",
+   "uz": "yashil"
+  },
+  {
+   "de": "gelb",
+   "uz": "sariq"
+  }
+ ],
+ "A2": [
+  {
+   "de": "Termin",
+   "uz": "uchrashuv"
+  },
+  {
+   "de": "Rechnung",
+   "uz": "hisob"
+  },
+  {
+   "de": "Umwelt",
+   "uz": "atrof-muhit"
+  },
+  {
+   "de": "Gesundheit",
+   "uz": "salomatlik"
+  },
+  {
+   "de": "Reise",
+   "uz": "sayohat"
+  },
+  {
+   "de": "Erfahrung",
+   "uz": "tajriba"
+  },
+  {
+   "de": "Verkehr",
+   "uz": "transport"
+  },
+  {
+   "de": "Wohnung",
+   "uz": "kvartira"
+  },
+  {
+   "de": "Einkauf",
+   "uz": "xarid"
+  },
+  {
+   "de": "Terminplan",
+   "uz": "jadval"
+  },
+  {
+   "de": "Bahn",
+   "uz": "temir yo'l"
+  },
+  {
+   "de": "Flughafen",
+   "uz": "aeroport"
+  },
+  {
+   "de": "Fahrkarte",
+   "uz": "chipta"
+  },
+  {
+   "de": "Hotel",
+   "uz": "mehmonxona"
+  },
+  {
+   "de": "Krankheit",
+   "uz": "kasallik"
+  },
+  {
+   "de": "Arzt",
+   "uz": "shifokor"
+  },
+  {
+   "de": "Medikament",
+   "uz": "dori"
+  },
+  {
+   "de": "Versicherung",
+   "uz": "sug'urta"
+  },
+  {
+   "de": "Vertrag",
+   "uz": "shartnoma"
+  },
+  {
+   "de": "Konto",
+   "uz": "hisob raqami"
+  },
+  {
+   "de": "Preis",
+   "uz": "narx"
+  },
+  {
+   "de": "Rabatt",
+   "uz": "chegirma"
+  },
+  {
+   "de": "Lieferung",
+   "uz": "yetkazib berish"
+  },
+  {
+   "de": "Nachricht",
+   "uz": "xabar"
+  },
+  {
+   "de": "Anruf",
+   "uz": "qo'ng'iroq"
+  },
+  {
+   "de": "Besprechung",
+   "uz": "majlis"
+  },
+  {
+   "de": "Kollege",
+   "uz": "hamkasb"
+  },
+  {
+   "de": "Bewerbung",
+   "uz": "ishga ariza"
+  },
+  {
+   "de": "Erlaubnis",
+   "uz": "ruxsat"
+  },
+  {
+   "de": "Entschuldigung",
+   "uz": "uzr"
+  },
+  {
+   "de": "Kleidung",
+   "uz": "kiyim-kechak"
+  },
+  {
+   "de": "Hemd",
+   "uz": "ko'ylak"
+  },
+  {
+   "de": "Hose",
+   "uz": "shim"
+  },
+  {
+   "de": "Schuh",
+   "uz": "poyabzal"
+  },
+  {
+   "de": "Mantel",
+   "uz": "palto"
+  },
+  {
+   "de": "Mütze",
+   "uz": "shapka"
+  },
+  {
+   "de": "Brille",
+   "uz": "ko'zoynak"
+  },
+  {
+   "de": "Bäckerei",
+   "uz": "novvoyxona"
+  },
+  {
+   "de": "Metzgerei",
+   "uz": "qassobxona"
+  },
+  {
+   "de": "Apotheke",
+   "uz": "dorixona"
+  },
+  {
+   "de": "Bank",
+   "uz": "bank"
+  },
+  {
+   "de": "Post",
+   "uz": "pochta"
+  },
+  {
+   "de": "Bahnhof",
+   "uz": "vokzal"
+  },
+  {
+   "de": "Haltestelle",
+   "uz": "bekat"
+  },
+  {
+   "de": "Ausweis",
+   "uz": "guvohnoma"
+  },
+  {
+   "de": "Formular",
+   "uz": "anketa"
+  },
+  {
+   "de": "Unterschrift",
+   "uz": "imzo"
+  },
+  {
+   "de": "Bestätigung",
+   "uz": "tasdiq"
+  },
+  {
+   "de": "Anmeldung",
+   "uz": "ro'yxatdan o'tish"
+  },
+  {
+   "de": "Kündigung",
+   "uz": "shartnomani bekor qilish"
+  },
+  {
+   "de": "Miete",
+   "uz": "ijara haqi"
+  },
+  {
+   "de": "Nebenkosten",
+   "uz": "kommunal xarajatlar"
+  },
+  {
+   "de": "Umzug",
+   "uz": "ko'chish"
+  },
+  {
+   "de": "Werkstatt",
+   "uz": "ustaxona"
+  },
+  {
+   "de": "Reparatur",
+   "uz": "ta'mirlash"
+  },
+  {
+   "de": "Ersatzteil",
+   "uz": "ehtiyot qism"
+  },
+  {
+   "de": "Sendung",
+   "uz": "jo'natma"
+  },
+  {
+   "de": "Paket",
+   "uz": "paket"
+  },
+  {
+   "de": "Brief",
+   "uz": "xat"
+  },
+  {
+   "de": "Marke",
+   "uz": "marka"
+  },
+  {
+   "de": "Gebühr",
+   "uz": "to'lov yig'imi"
+  },
+  {
+   "de": "Terminvereinbarung",
+   "uz": "uchrashuv belgilash"
+  },
+  {
+   "de": "Wartezimmer",
+   "uz": "kutish xonasi"
+  },
+  {
+   "de": "Krankenkasse",
+   "uz": "sug'urta kassasi"
+  },
+  {
+   "de": "Rezept",
+   "uz": "retsept"
+  },
+  {
+   "de": "Beschwerde",
+   "uz": "shikoyat"
+  },
+  {
+   "de": "Zusage",
+   "uz": "rozilik"
+  },
+  {
+   "de": "Absage",
+   "uz": "rad javobi"
+  },
+  {
+   "de": "Einladung",
+   "uz": "taklifnoma"
+  },
+  {
+   "de": "Feier",
+   "uz": "bayram"
+  }
+ ],
+ "B1": [
+  {
+   "de": "Verantwortung",
+   "uz": "mas'uliyat"
+  },
+  {
+   "de": "Entscheidung",
+   "uz": "qaror"
+  },
+  {
+   "de": "Herausforderung",
+   "uz": "qiyinchilik"
+  },
+  {
+   "de": "Verbesserung",
+   "uz": "yaxshilanish"
+  },
+  {
+   "de": "Zusammenarbeit",
+   "uz": "hamkorlik"
+  },
+  {
+   "de": "Meinung",
+   "uz": "fikr"
+  },
+  {
+   "de": "Vorteil",
+   "uz": "afzallik"
+  },
+  {
+   "de": "Nachteil",
+   "uz": "kamchilik"
+  },
+  {
+   "de": "Lösung",
+   "uz": "yechim"
+  },
+  {
+   "de": "Ziel",
+   "uz": "maqsad"
+  },
+  {
+   "de": "Erfahrungsaustausch",
+   "uz": "tajriba almashinuvi"
+  },
+  {
+   "de": "Veränderung",
+   "uz": "o'zgarish"
+  },
+  {
+   "de": "Möglichkeit",
+   "uz": "imkoniyat"
+  },
+  {
+   "de": "Bedingung",
+   "uz": "shart"
+  },
+  {
+   "de": "Zusammenhang",
+   "uz": "bog'liqlik"
+  },
+  {
+   "de": "Unterschied",
+   "uz": "farq"
+  },
+  {
+   "de": "Einfluss",
+   "uz": "ta'sir"
+  },
+  {
+   "de": "Gesellschaft",
+   "uz": "jamiyat"
+  },
+  {
+   "de": "Bildung",
+   "uz": "ta'lim"
+  },
+  {
+   "de": "Umgebung",
+   "uz": "muhit"
+  },
+  {
+   "de": "Gewohnheit",
+   "uz": "odat"
+  },
+  {
+   "de": "Einstellung",
+   "uz": "munosabat"
+  },
+  {
+   "de": "Fähigkeit",
+   "uz": "qobiliyat"
+  },
+  {
+   "de": "Kenntnis",
+   "uz": "bilim"
+  },
+  {
+   "de": "Wahrnehmung",
+   "uz": "idrok"
+  },
+  {
+   "de": "Bereitschaft",
+   "uz": "tayyorlik"
+  },
+  {
+   "de": "Unterstützung",
+   "uz": "qo'llab-quvvatlash"
+  },
+  {
+   "de": "Anforderung",
+   "uz": "talab"
+  },
+  {
+   "de": "Ausbildung",
+   "uz": "kasb ta'limi"
+  },
+  {
+   "de": "Beruf",
+   "uz": "kasb"
+  },
+  {
+   "de": "Vertrauen",
+   "uz": "ishonch"
+  },
+  {
+   "de": "Erwartung",
+   "uz": "kutilma"
+  },
+  {
+   "de": "Enttäuschung",
+   "uz": "hafsalasi pir bo'lish"
+  },
+  {
+   "de": "Vorurteil",
+   "uz": "xurofot"
+  },
+  {
+   "de": "Toleranz",
+   "uz": "bag'rikenglik"
+  },
+  {
+   "de": "Konflikt",
+   "uz": "mojaro"
+  },
+  {
+   "de": "Kompromiss",
+   "uz": "kelishuv"
+  },
+  {
+   "de": "Diskussion",
+   "uz": "munozara"
+  },
+  {
+   "de": "Vorschlag",
+   "uz": "taklif"
+  },
+  {
+   "de": "Kritik",
+   "uz": "tanqid"
+  },
+  {
+   "de": "Lob",
+   "uz": "maqtov"
+  },
+  {
+   "de": "Zweifel",
+   "uz": "shubha"
+  },
+  {
+   "de": "Sicherheit",
+   "uz": "xavfsizlik"
+  },
+  {
+   "de": "Freiheit",
+   "uz": "erkinlik"
+  },
+  {
+   "de": "Gerechtigkeit",
+   "uz": "adolat"
+  },
+  {
+   "de": "Gleichberechtigung",
+   "uz": "teng huquqlilik"
+  },
+  {
+   "de": "Umfrage",
+   "uz": "so'rovnoma"
+  },
+  {
+   "de": "Statistik",
+   "uz": "statistika"
+  },
+  {
+   "de": "Bevölkerung",
+   "uz": "aholi"
+  },
+  {
+   "de": "Regierung",
+   "uz": "hukumat"
+  },
+  {
+   "de": "Gesetz",
+   "uz": "qonun"
+  },
+  {
+   "de": "Steuer",
+   "uz": "soliq"
+  },
+  {
+   "de": "Versammlung",
+   "uz": "yig'ilish"
+  },
+  {
+   "de": "Verein",
+   "uz": "jamoat tashkiloti"
+  },
+  {
+   "de": "Ehrenamt",
+   "uz": "ko'ngilli faoliyat"
+  },
+  {
+   "de": "Spende",
+   "uz": "xayriya"
+  },
+  {
+   "de": "Sprache",
+   "uz": "til"
+  },
+  {
+   "de": "Wortschatz",
+   "uz": "lug'at boyligi"
+  },
+  {
+   "de": "Aussprache",
+   "uz": "talaffuz"
+  },
+  {
+   "de": "Grammatik",
+   "uz": "grammatika"
+  },
+  {
+   "de": "Übung",
+   "uz": "mashq"
+  },
+  {
+   "de": "Prüfung",
+   "uz": "imtihon"
+  },
+  {
+   "de": "Zeugnis",
+   "uz": "guvohnoma"
+  },
+  {
+   "de": "Note",
+   "uz": "baho"
+  },
+  {
+   "de": "Fortschritt",
+   "uz": "taraqqiyot"
+  },
+  {
+   "de": "Fleiß",
+   "uz": "mehnatkashlik"
+  },
+  {
+   "de": "Geduld",
+   "uz": "sabr"
+  },
+  {
+   "de": "Neugier",
+   "uz": "qiziquvchanlik"
+  },
+  {
+   "de": "Kreativität",
+   "uz": "ijodkorlik"
+  },
+  {
+   "de": "Teamgeist",
+   "uz": "jamoa ruhi"
+  }
+ ],
+ "B2": [
+  {
+   "de": "Nachhaltigkeit",
+   "uz": "barqarorlik"
+  },
+  {
+   "de": "Zusammenhang",
+   "uz": "bog'liqlik"
+  },
+  {
+   "de": "Auswirkung",
+   "uz": "ta'sir"
+  },
+  {
+   "de": "Voraussetzung",
+   "uz": "shart"
+  },
+  {
+   "de": "Lösungsansatz",
+   "uz": "yechim yo'li"
+  },
+  {
+   "de": "Entwicklung",
+   "uz": "rivojlanish"
+  },
+  {
+   "de": "Verantwortlichkeit",
+   "uz": "javobgarlik"
+  },
+  {
+   "de": "Ressource",
+   "uz": "resurs"
+  },
+  {
+   "de": "Perspektive",
+   "uz": "nuqtai nazar"
+  },
+  {
+   "de": "Analyse",
+   "uz": "tahlil"
+  },
+  {
+   "de": "Wirtschaft",
+   "uz": "iqtisodiyot"
+  },
+  {
+   "de": "Gesellschaft",
+   "uz": "jamiyat"
+  },
+  {
+   "de": "Bildungssystem",
+   "uz": "ta'lim tizimi"
+  },
+  {
+   "de": "Arbeitsmarkt",
+   "uz": "mehnat bozori"
+  },
+  {
+   "de": "Infrastruktur",
+   "uz": "infratuzilma"
+  },
+  {
+   "de": "Investition",
+   "uz": "investitsiya"
+  },
+  {
+   "de": "Produktivität",
+   "uz": "unumdorlik"
+  },
+  {
+   "de": "Wettbewerb",
+   "uz": "raqobat"
+  },
+  {
+   "de": "Verbraucher",
+   "uz": "iste'molchi"
+  },
+  {
+   "de": "Angebot",
+   "uz": "taklif"
+  },
+  {
+   "de": "Nachfrage",
+   "uz": "talab"
+  },
+  {
+   "de": "Maßnahme",
+   "uz": "chora"
+  },
+  {
+   "de": "Strategie",
+   "uz": "strategiya"
+  },
+  {
+   "de": "Verfahren",
+   "uz": "jarayon"
+  },
+  {
+   "de": "Ergebnis",
+   "uz": "natija"
+  },
+  {
+   "de": "Begründung",
+   "uz": "asoslash"
+  },
+  {
+   "de": "Bewertung",
+   "uz": "baholash"
+  },
+  {
+   "de": "Einschätzung",
+   "uz": "taxmin"
+  },
+  {
+   "de": "Tendenz",
+   "uz": "tendensiya"
+  },
+  {
+   "de": "Verhältnis",
+   "uz": "nisbat"
+  },
+  {
+   "de": "Wachstum",
+   "uz": "o'sish"
+  },
+  {
+   "de": "Absatz",
+   "uz": "sotuv hajmi"
+  },
+  {
+   "de": "Umsatz",
+   "uz": "aylanma"
+  },
+  {
+   "de": "Gewinn",
+   "uz": "foyda"
+  },
+  {
+   "de": "Verlust",
+   "uz": "zarar"
+  },
+  {
+   "de": "Kredit",
+   "uz": "kredit"
+  },
+  {
+   "de": "Schulden",
+   "uz": "qarzlar"
+  },
+  {
+   "de": "Zinsen",
+   "uz": "foizlar"
+  },
+  {
+   "de": "Inflationsrate",
+   "uz": "inflyatsiya darajasi"
+  },
+  {
+   "de": "Haushalt",
+   "uz": "byudjet"
+  },
+  {
+   "de": "Subvention",
+   "uz": "subsidiya"
+  },
+  {
+   "de": "Zoll",
+   "uz": "bojxona"
+  },
+  {
+   "de": "Export",
+   "uz": "eksport"
+  },
+  {
+   "de": "Import",
+   "uz": "import"
+  },
+  {
+   "de": "Handelsabkommen",
+   "uz": "savdo bitimi"
+  },
+  {
+   "de": "Lieferkette",
+   "uz": "ta'minot zanjiri"
+  },
+  {
+   "de": "Rohstoff",
+   "uz": "xomashyo"
+  },
+  {
+   "de": "Energieversorgung",
+   "uz": "energiya ta'minoti"
+  },
+  {
+   "de": "Klimawandel",
+   "uz": "iqlim o'zgarishi"
+  },
+  {
+   "de": "Emission",
+   "uz": "chiqindi gaz"
+  },
+  {
+   "de": "Artenschutz",
+   "uz": "turlarni muhofaza qilish"
+  },
+  {
+   "de": "Recycling",
+   "uz": "qayta ishlash"
+  },
+  {
+   "de": "Verpackung",
+   "uz": "qadoqlash"
+  },
+  {
+   "de": "Verbrauch",
+   "uz": "iste'mol"
+  },
+  {
+   "de": "Effizienz",
+   "uz": "samaradorlik"
+  },
+  {
+   "de": "Innovation",
+   "uz": "innovatsiya"
+  },
+  {
+   "de": "Forschung",
+   "uz": "tadqiqot"
+  },
+  {
+   "de": "Studie",
+   "uz": "tadqiqot ishi"
+  },
+  {
+   "de": "Datenerhebung",
+   "uz": "ma'lumot yig'ish"
+  },
+  {
+   "de": "Auswertung",
+   "uz": "tahlil qilish"
+  },
+  {
+   "de": "Prognose",
+   "uz": "bashorat"
+  },
+  {
+   "de": "Trend",
+   "uz": "tendensiya"
+  },
+  {
+   "de": "Risiko",
+   "uz": "xavf"
+  },
+  {
+   "de": "Absicherung",
+   "uz": "kafolatlash"
+  },
+  {
+   "de": "Haftung",
+   "uz": "javobgarlik"
+  },
+  {
+   "de": "Vorschrift",
+   "uz": "qoida"
+  },
+  {
+   "de": "Genehmigung",
+   "uz": "ruxsatnoma"
+  },
+  {
+   "de": "Frist",
+   "uz": "muddat"
+  },
+  {
+   "de": "Verhandlung",
+   "uz": "muzokara"
+  },
+  {
+   "de": "Vereinbarung",
+   "uz": "kelishuv"
+  }
+ ],
+ "C1": [
+  {
+   "de": "Ambivalenz",
+   "uz": "ikkiyuzlamalik"
+  },
+  {
+   "de": "Differenzierung",
+   "uz": "farqlash"
+  },
+  {
+   "de": "Reflexion",
+   "uz": "mulohaza"
+  },
+  {
+   "de": "Konsequenz",
+   "uz": "oqibat"
+  },
+  {
+   "de": "Relevanz",
+   "uz": "dolzarblik"
+  },
+  {
+   "de": "Komplexität",
+   "uz": "murakkablik"
+  },
+  {
+   "de": "Diskrepanz",
+   "uz": "nomuvofiqlik"
+  },
+  {
+   "de": "Implikation",
+   "uz": "nazarda tutilgan oqibat"
+  },
+  {
+   "de": "Präzisierung",
+   "uz": "aniqlashtirish"
+  },
+  {
+   "de": "Argumentation",
+   "uz": "dalillash"
+  },
+  {
+   "de": "Kohärenz",
+   "uz": "mantiqiy bog'liqlik"
+  },
+  {
+   "de": "Transparenz",
+   "uz": "shaffoflik"
+  },
+  {
+   "de": "Legitimität",
+   "uz": "qonuniylik"
+  },
+  {
+   "de": "Plausibilität",
+   "uz": "ishonchlilik"
+  },
+  {
+   "de": "Kontinuität",
+   "uz": "davomiylik"
+  },
+  {
+   "de": "Interdependenz",
+   "uz": "o'zaro bog'liqlik"
+  },
+  {
+   "de": "Kompetenz",
+   "uz": "kompetensiya"
+  },
+  {
+   "de": "Restriktion",
+   "uz": "cheklov"
+  },
+  {
+   "de": "Dynamik",
+   "uz": "dinamika"
+  },
+  {
+   "de": "Tragweite",
+   "uz": "ahamiyat doirasi"
+  },
+  {
+   "de": "Verflechtung",
+   "uz": "chambarchas bog'liqlik"
+  },
+  {
+   "de": "Gegenüberstellung",
+   "uz": "qiyoslash"
+  },
+  {
+   "de": "Schlussfolgerung",
+   "uz": "xulosa"
+  },
+  {
+   "de": "Auslegung",
+   "uz": "talqin"
+  },
+  {
+   "de": "Zuspitzung",
+   "uz": "keskinlashtirish"
+  },
+  {
+   "de": "Relativierung",
+   "uz": "nisbiylashtirish"
+  },
+  {
+   "de": "Konvergenz",
+   "uz": "yaqinlashuv"
+  },
+  {
+   "de": "Divergenz",
+   "uz": "uzoqlashuv"
+  },
+  {
+   "de": "Prämisse",
+   "uz": "asosiy shart"
+  },
+  {
+   "de": "Synthese",
+   "uz": "sintez"
+  }
+ ],
+ "C2": [
+  {
+   "de": "Dissonanz",
+   "uz": "nomuvofiqlik"
+  },
+  {
+   "de": "Präzision",
+   "uz": "aniqlik"
+  },
+  {
+   "de": "Nuance",
+   "uz": "nozik farq"
+  },
+  {
+   "de": "Subtilität",
+   "uz": "noziklik"
+  },
+  {
+   "de": "Eloquenz",
+   "uz": "ravon nutq"
+  },
+  {
+   "de": "Kongruenz",
+   "uz": "moslik"
+  },
+  {
+   "de": "Divergenz",
+   "uz": "farqlanish"
+  },
+  {
+   "de": "Kohärenz",
+   "uz": "mantiqiy bog'liqlik"
+  },
+  {
+   "de": "Ambiguität",
+   "uz": "ikki ma'nolilik"
+  },
+  {
+   "de": "Reflexivität",
+   "uz": "o'z-o'zini tahlil qilish"
+  },
+  {
+   "de": "Idiosynkrasie",
+   "uz": "o'ziga xos xususiyat"
+  },
+  {
+   "de": "Persiflage",
+   "uz": "kinoyali masxara"
+  },
+  {
+   "de": "Resonanz",
+   "uz": "aks sado"
+  },
+  {
+   "de": "Stringenz",
+   "uz": "izchillik"
+  },
+  {
+   "de": "Diskurs",
+   "uz": "nutqiy munozara"
+  },
+  {
+   "de": "Paradigma",
+   "uz": "paradigma"
+  },
+  {
+   "de": "Konnotation",
+   "uz": "qo'shimcha ma'no"
+  },
+  {
+   "de": "Denotation",
+   "uz": "to'g'ridan-to'g'ri ma'no"
+  },
+  {
+   "de": "Prägnanz",
+   "uz": "lo'ndalik"
+  },
+  {
+   "de": "Evidenz",
+   "uz": "dalil asoslilik"
+  },
+  {
+   "de": "Kausalität",
+   "uz": "sababiy bog'liqlik"
+  },
+  {
+   "de": "Kontingenz",
+   "uz": "tasodifiylik"
+  },
+  {
+   "de": "Heterogenität",
+   "uz": "turli xillik"
+  },
+  {
+   "de": "Affinität",
+   "uz": "yaqinlik"
+  },
+  {
+   "de": "Disposition",
+   "uz": "moyillik"
+  },
+  {
+   "de": "Konstitution",
+   "uz": "tuzilma"
+  },
+  {
+   "de": "Verifikation",
+   "uz": "tekshirib tasdiqlash"
+  },
+  {
+   "de": "Falsifikation",
+   "uz": "rad etish"
+  },
+  {
+   "de": "Antinomie",
+   "uz": "qarama-qarshilik"
+  },
+  {
+   "de": "Synergie",
+   "uz": "hamkor ta'sir"
+  }
+ ]
+}
